@@ -23,3 +23,6 @@ dev = ["pytest>=8", "maturin>=1.7,<2", "ruff"]
 
 [tool.ruff]
 line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
