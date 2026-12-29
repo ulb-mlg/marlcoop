@@ -1,0 +1,20 @@
+[project]
+name = "marlcoop"
+description = "Temporal cooperation graphs and SAT certification for multi-agent tasks"
+dynamic = ["version"]
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["maturin>=1.7,<2"]
+build-backend = "maturin"
+
+[tool.maturin]
+features = ["python-bindings", "pyo3/extension-module"]
+module-name = "marlcoop._native"
+python-source = "python"
+
+[dependency-groups]
+dev = ["pytest>=8", "maturin>=1.7,<2", "ruff"]
+
+[tool.ruff]
+line-length = 120

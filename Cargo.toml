@@ -1,0 +1,20 @@
+[package]
+name = "marlcoop"
+version = "0.1.0"
+edition = "2024"
+license-file = "licence"
+description = "Temporal cooperation profiles and bounded certification for multi-agent tasks"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+itertools = "0.14"
+cadical = "0.1.16"
+pyo3 = { version = "0.28", optional = true }
+
+[dev-dependencies]
+rstest = "0.26"
+
+[features]
+python-bindings = ["dep:pyo3"]
