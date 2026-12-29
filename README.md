@@ -36,8 +36,10 @@ The following complete example has a shortcut requiring help at step 1 and a thr
 ```python
 import marlcoop as coop
 
+# Shortcut satisfies the coop.Encoding protocol by defining n_agents and encode().
+# No explicit inheritance is needed.
 class Shortcut:
-    n_agents = 2
+    n_agents: int = 2
 
     def encode(self, model: coop.Model, length: int):
         holds, crosses = model.var(), model.var()
