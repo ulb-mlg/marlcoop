@@ -35,10 +35,12 @@ jobs:
   wheels:
     needs: test
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         target: [x86_64, aarch64]
-    runs-on: ${{ matrix.os }}
+    # CaDiCaL requires C++17, which the manylinux2014 ARM cross-compiler lacks.
+    runs-on: ${{ matrix.os == 'ubuntu-latest' && matrix.target == 'aarch64' && 'ubuntu-24.04-arm' || matrix.os }}
     steps:
       - uses: actions/checkout@v6
       - uses: PyO3/maturin-action@v1
