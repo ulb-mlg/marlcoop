@@ -13,7 +13,7 @@ crate-type = ["rlib", "cdylib"]
 [dependencies]
 itertools = "0.14"
 cadical = "0.1.16"
-pyo3 = { version = "0.28", optional = true }
+pyo3 = { version = "0.28", features = ["generate-import-lib"], optional = true }
 
 [dev-dependencies]
 rstest = "0.26"
