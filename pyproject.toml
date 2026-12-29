@@ -1,8 +1,13 @@
 [project]
 name = "marlcoop"
 description = "Temporal cooperation graphs and SAT certification for multi-agent tasks"
+readme = "README.md"
+license = { file = "licence" }
 dynamic = ["version"]
 requires-python = ">=3.10"
+
+[project.urls]
+Repository = "https://github.com/ulb-mlg/marlcoop"
 
 [build-system]
 requires = ["maturin>=1.7,<2"]

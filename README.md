@@ -4,7 +4,9 @@ Analyse help in recorded multi-agent trajectories, certify cooperation requireme
 
 ## Getting started
 
-Run `uv sync` from this checkout, then `uv run python`. A Rust toolchain, a C++ compiler, and Python development headers are needed to build from source. The library has no environment dependency.
+Install with `pip install marlcoop` for Python or `cargo add marlcoop` for Rust.
+
+For development, run `uv sync` from this checkout, then `uv run python`. A Rust toolchain, a C++ compiler, and Python development headers are needed to build from source. The library has no environment dependency.
 
 ```python
 import marlcoop as coop
@@ -100,3 +102,9 @@ timeout 60 uv run pytest -q
 The graph algorithms, pattern enumeration, specialized blockers, and SAT wrapper were adapted from Yannick Molinghen's Laser Learning Environment. See the accompanying licence.
 
 [Multi-Agent Reinforcement Learning at the ULB Machine Learning Group](https://github.com/ULB-MLG/marl)
+
+## Releases
+
+Set the package version in Cargo.toml, run `cargo check` to refresh Cargo.lock and commit both changes on `main`. Push a matching tag, e.g. `v0.1.0` or `v0.2.0-rc-1`. Maturin converts the latter to `0.2.0rc1` on PyPI. Use increasing candidate numbers without leading zeroes.
+
+The release workflow verifies ancestry and version, runs Rust and Python tests, builds wheels and the source distribution, and checks the crate with a dry run. Both publications require all those jobs to pass. The `crates-io` environment uses `CARGO_REGISTRY_TOKEN`. Register the `pypi` environment and `release.yml` as a PyPI trusted publisher. If only one publication fails, rerun the failed jobs.

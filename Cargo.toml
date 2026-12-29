@@ -4,6 +4,8 @@ version = "0.1.0"
 edition = "2024"
 license-file = "licence"
 description = "Temporal cooperation profiles and bounded certification for multi-agent tasks"
+repository = "https://github.com/ulb-mlg/marlcoop"
+exclude = ["/.github/"]
 
 [lib]
 crate-type = ["rlib", "cdylib"]
