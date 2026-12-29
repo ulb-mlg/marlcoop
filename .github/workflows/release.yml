@@ -44,6 +44,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: PyO3/maturin-action@v1
+        env:
+          # CaDiCaL 1.9.5 uses the x86 intrinsic name on all Windows targets.
+          CXXFLAGS_aarch64_pc_windows_msvc: /D_m_prefetch=__prefetch
         with:
           target: ${{ matrix.target }}
           manylinux: auto
