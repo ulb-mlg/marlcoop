@@ -107,4 +107,4 @@ The graph algorithms, pattern enumeration, specialized blockers, and SAT wrapper
 
 Set the package version in Cargo.toml, run `cargo check` to refresh Cargo.lock and commit both changes on `main`. Push a matching tag, e.g. `v0.1.0` or `v0.2.0-rc-1`. Maturin converts the latter to `0.2.0rc1` on PyPI. Use increasing candidate numbers without leading zeroes.
 
-The release workflow verifies ancestry and version, runs Rust and Python tests, builds wheels and the source distribution, and checks the crate with a dry run. Both publications require all those jobs to pass. The `crates-io` environment uses `CARGO_REGISTRY_TOKEN`. Register the `pypi` environment and `release.yml` as a PyPI trusted publisher. If only one publication fails, rerun the failed jobs.
+The release workflow verifies ancestry and version, runs Rust and Python tests, builds wheels and the source distribution, and checks the crate with a dry run. Both publications require all those jobs to pass. The `crates-io` environment uses `CARGO_REGISTRY_TOKEN`. Register the `pypi` environment and `release.yaml` as a PyPI trusted publisher. If only one publication fails, rerun the failed jobs.
